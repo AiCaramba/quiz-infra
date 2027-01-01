@@ -21,3 +21,27 @@ services:
       - --accesslog=true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    container_name: keycloak
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.keycloak.loadbalancer.server.port=8080
+      - traefik.http.routers.keycloak-public.rule=Host(`auth.lingoloot.com`) && (PathPrefix(`/realms`) || PathPrefix(`/resources`) || PathPrefix(`/js`))
+      - traefik.http.routers.keycloak-public.entrypoints=web
+      - traefik.http.routers.keycloak-public.service=keycloak
+
+      - traefik.http.routers.keycloak-private.rule=Host(`auth-admin.lingoloot.com`)
+      - traefik.http.routers.keycloak-private.entrypoints=web
+      - traefik.http.routers.keycloak-private.service=keycloak
+    command: ["start"]
+    environment:
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HOSTNAME_URL: "http://auth.lingoloot.com"
+      KC_HOSTNAME_ADMIN_URL: "http://auth-admin.lingoloot.com"
+      KC_HTTP_ENABLED: "true"
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+      KC_LOG_LEVEL: info

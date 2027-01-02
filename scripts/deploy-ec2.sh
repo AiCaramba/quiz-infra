@@ -24,6 +24,11 @@ KEYCLOAK_ADMIN_PASSWORD=$(get ADMIN_PASSWORD "$KEYCLOAK_PARAMS_PREFIX")
 export COLLECTIONS_DATASOURCE_URL COLLECTIONS_DATASOURCE_USERNAME COLLECTIONS_DATASOURCE_PASSWORD
 export KEYCLOAK_ADMIN KEYCLOAK_ADMIN_PASSWORD
 
+for repo in /opt/users /opt/collections; do
+  git -C "$repo" fetch origin development
+  git -C "$repo" reset --hard origin/development
+done
+
 cd /opt/infra
 git pull --ff-only
 

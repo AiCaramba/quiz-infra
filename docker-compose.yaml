@@ -36,7 +36,7 @@ services:
       - traefik.http.routers.keycloak-private.service=keycloak
     command: ["start"]
     environment:
-      KC_HOSTNAME_STRICT_BACKCHANNEL: "true"
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "false"
       KC_PROXY_HEADERS: xforwarded
       KC_HOSTNAME_URL: "http://auth.13-63-238-210.sslip.io"
       KC_HOSTNAME_ADMIN_URL: "http://auth-admin.13-63-238-210.sslip.io"

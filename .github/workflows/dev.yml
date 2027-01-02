@@ -41,6 +41,7 @@ jobs:
               --parameters 'commands=["export ECR_REGISTRY='${ECR_REGISTRY}';cd /opt/infra;git pull --ff-only;/opt/infra/scripts/deploy-ec2.sh"]' \
               --instance-ids "$INSTANCE_ID" \
               --query "Command.CommandId" \
+              --cloud-watch-output-config "CloudWatchOutputEnabled=true,CloudWatchLogGroupName=/deploy/quiz" \
               --output text)
           while true; do
             sleep 10

@@ -38,8 +38,8 @@ services:
     environment:
       KC_HOSTNAME_STRICT_BACKCHANNEL: "true"
       KC_PROXY_HEADERS: xforwarded
-      KC_HOSTNAME_URL: "http://auth.lingoloot.com"
-      KC_HOSTNAME_ADMIN_URL: "http://auth-admin.lingoloot.com"
+      KC_HOSTNAME_URL: "http://auth.13-63-238-210.sslip.io"
+      KC_HOSTNAME_ADMIN_URL: "http://auth-admin.13-63-238-210.sslip.io"
       KC_HTTP_ENABLED: "true"
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}

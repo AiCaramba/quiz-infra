@@ -39,7 +39,8 @@ jobs:
           COMMAND_ID=$(aws ssm send-command \
               --document-name "AWS-RunShellScript" \
               --parameters 'commands=["export ECR_REGISTRY='${ECR_REGISTRY}';/opt/infra/scripts/deploy-ec2.sh"]' \
-              --instance-ids "$INSTANCE_ID")
+              --instance-ids "$INSTANCE_ID"
+              --output text)
           while true; do
             sleep 10
             STATUS=$(aws ssm get-command-invocation --command-id "$COMMAND_ID" \

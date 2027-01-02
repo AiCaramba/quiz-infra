@@ -27,11 +27,11 @@ services:
     labels:
       - traefik.enable=true
       - traefik.http.services.keycloak.loadbalancer.server.port=8080
-      - traefik.http.routers.keycloak-public.rule=(Host(`auth.lingoloot.com`) || Host(`auth.13-63-238-210.sslip.io`)) && (PathPrefix(`/realms`) || PathPrefix(`/resources`) || PathPrefix(`/js`))
+      - traefik.http.routers.keycloak-public.rule=Host(`auth.13-63-238-210.sslip.io`) && (PathPrefix(`/realms`) || PathPrefix(`/resources`) || PathPrefix(`/js`))
       - traefik.http.routers.keycloak-public.entrypoints=web
       - traefik.http.routers.keycloak-public.service=keycloak
 
-      - traefik.http.routers.keycloak-private.rule=(Host(`auth-admin.lingoloot.com`) || Host(`auth-admin.13-63-238-210.sslip.io`))
+      - traefik.http.routers.keycloak-private.rule=Host(`auth-admin.13-63-238-210.sslip.io`)
       - traefik.http.routers.keycloak-private.entrypoints=web
       - traefik.http.routers.keycloak-private.service=keycloak
     command: ["start"]
